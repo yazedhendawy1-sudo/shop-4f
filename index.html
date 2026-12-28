@@ -5,543 +5,581 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Techora - Smart Tech Store</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:#111;background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+:root{--orange:#f15b42;--light:#f5f5f5}
+.topbar{background:#111;color:#fff;text-align:center;padding:12px;font-size:12px}
+.navbar{height:80px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.navbar nav{display:flex;gap:30px;align-items:center}
+.navbar nav a{font-size:13px;font-weight:600;color:#555}
+.navbar nav a:hover{color:var(--orange)}
+.nav-actions{display:flex;gap:18px;align-items:center}
+.icon-btn{border:0;background:none;position:relative;display:grid;place-items:center}
+.material-icons{font-size:24px}
+#cartCount{position:absolute;top:-9px;right:-9px;background:var(--orange);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;display:grid;place-items:center}
+.menu-toggle{display:none}
+
+/* HERO */
+.hero{width:92%;max-width:1500px;min-height:570px;margin:28px auto 0;padding:60px 7%;background:#f4f4f4;border-radius:35px;display:flex;align-items:center;justify-content:space-between;gap:35px;overflow:hidden}
+.hero-content{flex:1;max-width:620px;z-index:2}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(48px,5.5vw,76px);line-height:1.08;letter-spacing:-4px;font-weight:900;margin:22px 0}
+.hero h1 span{color:var(--orange)}
+.description{max-width:520px;color:#777;line-height:1.8;font-size:15px;margin-bottom:28px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:15px 25px;border-radius:40px;font-size:13px;font-weight:700;border:0;transition:.3s}
+.btn-dark{background:#111;color:white}
+.btn-dark:hover{background:var(--orange);transform:translateY(-4px)}
+.btn-light{background:white;color:#111;border:1px solid #e5e5e5}
+.stats{display:flex;gap:40px;margin-top:45px}
+.stat h2{font-size:26px;margin-bottom:6px}
+.stat p{font-size:11px;color:#888}
+.hero-visual{flex:1;max-width:470px;height:450px;position:relative;display:flex;justify-content:center;align-items:center}
+.watch-background{position:absolute;width:85%;aspect-ratio:1;background:#e4e4e4;border-radius:50%}
+.watch-card{width:70%;height:90%;position:relative;z-index:1;border-radius:35px;overflow:hidden;box-shadow:0 25px 60px #0002;transform:rotate(4deg);transition:.5s}
+.watch-card:hover{transform:rotate(0) scale(1.04)}
+.watch-card img{width:100%;height:100%;object-fit:cover}
+.offer-card,.rating-card{position:absolute;z-index:3;background:#fff;border-radius:18px;box-shadow:0 12px 30px #0002;padding:16px;animation:float 2s infinite ease-in-out}
+.offer-card{top:10%;left:-2%}
+.offer-card h2{color:var(--orange);font-size:25px}
+.offer-card p,.rating-card p{font-size:11px;color:#777}
+.rating-card{bottom:10%;right:-2%;animation-delay:1s}
+.stars{color:#e9a928;margin-bottom:5px}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* SECTIONS */
+.section{width:86%;max-width:1250px;margin:90px auto}
+.section-heading{margin-bottom:30px}
+.section-heading h2{font-size:36px;letter-spacing:-1.5px;margin:10px 0}
+.section-heading p{color:#888;font-size:13px}
+.tag{display:inline-block;color:var(--orange);font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:12px}
+.deals{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.deal-card{min-height:280px;border-radius:24px;background:#f4f4f4;display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:25px;gap:12px}
+.deal-card h2{font-size:28px;line-height:1.15;margin:10px 0}
+.deal-card p{font-size:12px;color:#888;line-height:1.7}
+.deal-card img{width:43%;height:210px;object-fit:cover;border-radius:18px}
+.audio-deal{background:#f8f1ed}
+.deal-card a{display:inline-block;margin-top:15px;font-size:12px;font-weight:700}
+
+/* CATEGORIES */
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category-card{border-radius:20px;overflow:hidden;background:#f5f5f5;transition:.3s;cursor:pointer}
+.category-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #0002}
+.category-card img{width:100%;height:175px;object-fit:cover;display:block}
+.category-card div{padding:17px}
+.category-card h3{font-size:16px;margin-bottom:7px}
+.category-card span{font-size:11px;color:#888}
+
+/* SHOP SIDEBAR */
+.shop-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;align-items:start}
+.shop-sidebar{border:1px solid #eee;border-radius:18px;padding:22px;position:sticky;top:100px}
+.filter-group{padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid #eee}
+.filter-group:last-child{border:0;margin:0;padding:0}
+.filter-title{font-size:14px;font-weight:800;margin-bottom:15px}
+.search-box{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;outline:none;font-size:12px}
+.search-box:focus,.price-input:focus{border-color:var(--orange)}
+.category-option{display:flex;align-items:center;gap:10px;margin:13px 0;font-size:12px;color:#555;cursor:pointer}
+.category-option input{accent-color:var(--orange)}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.price-input{width:100%;min-width:0;padding:11px 7px;border:1px solid #ddd;border-radius:9px;outline:none;font-size:12px}
+.reset-btn{width:100%;padding:12px;border:0;border-radius:30px;background:#111;color:#fff;font-size:12px;font-weight:700}
+.reset-btn:hover{background:var(--orange)}
+.shop-products{min-width:0}
+.results-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.results-row p{font-size:12px;color:#888}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card{min-width:0;border:1px solid #eee;border-radius:18px;padding:10px;background:white;transition:.3s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0001}
+.product-image{height:190px;position:relative;border-radius:13px;background:#f5f5f5;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.07)}
+.product-label{position:absolute;top:9px;left:9px;background:#fff;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:800}
+.product-category{font-size:10px;color:#999;margin-top:13px}
+.product-card h3{font-size:13px;margin:7px 0}
+.product-rating{color:#d99b27;font-size:11px}
+.product-rating span{color:#999}
+.product-price{font-size:16px;font-weight:800;margin:10px 0}
+.product-actions{display:flex;gap:6px}
+.add-cart{flex:1;border:0;border-radius:30px;padding:10px 5px;background:#111;color:white;font-size:10px;font-weight:700}
+.add-cart:hover{background:var(--orange)}
+.view-product{border:1px solid #ddd;background:white;border-radius:30px;padding:0 10px;font-size:10px}
+.empty-message{text-align:center;padding:45px 10px;color:#888;display:none;grid-column:1/-1}
+
+/* SALE */
+.sale-banner{width:86%;max-width:1250px;margin:90px auto;background:#f4f1ee;border-radius:28px;min-height:330px;padding:45px 7%;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden}
+.sale-banner h2{font-size:43px;line-height:1.08;margin:15px 0}
+.sale-banner p{color:#888;font-size:13px;line-height:1.8;margin-bottom:20px}
+.sale-image{width:40%;height:250px}
+.sale-image img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:35px 0}
+.feature .material-icons{font-size:30px;color:var(--orange);margin-bottom:13px}
+.feature h3{font-size:13px;margin-bottom:8px}
+.feature p{color:#888;font-size:11px;line-height:1.7}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.steps-grid>div{border-top:1px solid #ddd;padding-top:20px}
+.steps-grid span{color:var(--orange);font-size:13px;font-weight:800}
+.steps-grid h3{margin:15px 0 9px;font-size:16px}
+.steps-grid p{color:#888;font-size:12px;line-height:1.8}
+
+/* NEWSLETTER & FOOTER */
+.newsletter{padding:55px 9%;background:#f5f3f1;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.newsletter h2{font-size:27px;margin:10px 0}
+.newsletter p{color:#888;font-size:12px}
+.newsletter form{display:flex;background:#fff;border-radius:40px;padding:5px;width:390px;max-width:100%}
+.newsletter input{border:0;outline:0;flex:1;min-width:0;padding:12px}
+.newsletter button{border:0;border-radius:30px;background:#111;color:white;padding:12px 18px;font-size:12px}
+.footer{padding:60px 9% 25px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+.footer-brand p{max-width:280px;color:#888;font-size:12px;line-height:1.8;margin-top:15px}
+.footer h3{font-size:13px;margin-bottom:18px}
+.footer>div:not(.footer-brand):not(.copyright) a{display:block;color:#888;font-size:12px;margin:12px 0}
+.footer a:hover{color:var(--orange)}
+.copyright{grid-column:1/-1;border-top:1px solid #eee;padding-top:20px;color:#999;font-size:11px}
+
+/* CART */
+.overlay{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;visibility:hidden;transition:.3s}
+.overlay.active{opacity:1;visibility:visible}
+.cart-panel{position:fixed;top:0;right:-430px;width:400px;max-width:90%;height:100vh;background:white;z-index:50;padding:23px;display:flex;flex-direction:column;transition:.35s}
+.cart-panel.active{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #eee}
+.cart-header h2{font-size:21px}
+.cart-header button,.close-checkout{border:0;background:none;font-size:24px}
+#cartItems{overflow-y:auto;flex:1}
+.cart-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.cart-item img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:12px;margin-bottom:6px}
+.cart-item-info p{font-size:12px;font-weight:800}
+.remove-item{border:0;background:none;color:var(--orange)}
+.cart-bottom{padding-top:18px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:16px}
+.cart-bottom .btn{width:100%}
+.checkout-modal{display:none;position:fixed;z-index:60;width:440px;max-width:92%;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:30px;border-radius:20px;box-shadow:0 20px 70px #0003}
+.checkout-modal.active{display:block}
+.close-checkout{position:absolute;top:12px;right:18px}
+.checkout-modal h2{font-size:22px;margin-bottom:10px}
+.checkout-modal>p{color:#888;font-size:12px;margin-bottom:20px}
+.checkout-modal form{display:grid;gap:12px}
+.checkout-modal input,.checkout-modal textarea{border:1px solid #ddd;border-radius:10px;padding:13px;outline:none}
+.checkout-modal textarea{min-height:85px;resize:vertical}
+.checkout-modal .btn{width:100%}
+
+@media(max-width:1000px){
+.navbar{padding:0 4%}
+.navbar nav{gap:15px}
+.hero{padding:45px 5%}
+.hero-visual{height:400px}
+.shop-layout{grid-template-columns:220px minmax(0,1fr)}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.topbar{font-size:10px}
+.navbar{height:70px}
+.navbar nav{display:none;position:absolute;top:70px;left:0;width:100%;background:white;padding:22px;flex-direction:column;align-items:flex-start;box-shadow:0 12px 20px #0001}
+.navbar nav.open{display:flex}
+.menu-toggle{display:grid}
+.hero{width:94%;padding:35px 20px;flex-direction:column;text-align:center;border-radius:25px}
+.hero h1{font-size:44px;letter-spacing:-2px}
+.description{font-size:13px;margin:0 auto 23px}
+.hero-buttons,.stats{justify-content:center}
+.stats{gap:23px;margin-top:30px}
+.stat h2{font-size:22px}
+.hero-visual{width:100%;height:340px}
+.watch-card{width:65%}
+.offer-card{left:0;padding:12px}
+.rating-card{right:0;padding:12px}
+.section{width:90%;margin:70px auto}
+.section-heading h2{font-size:28px}
+.deals{grid-template-columns:1fr}
+.deal-card{min-height:230px;padding:18px}
+.deal-card h2{font-size:23px}
+.deal-card img{height:170px}
+.category-grid{gap:12px}
+.category-card img{height:130px}
+.category-card div{padding:12px}
+.category-card h3{font-size:14px}
+.shop-layout{grid-template-columns:1fr;gap:20px}
+.shop-sidebar{position:static}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product-image{height:145px}
+.product-card{padding:8px}
+.product-card h3{font-size:11px}
+.product-actions{flex-direction:column}
+.view-product{padding:9px}
+.results-row{align-items:flex-start;flex-direction:column}
+.sale-banner{width:90%;padding:30px 22px;flex-direction:column;align-items:flex-start}
+.sale-banner h2{font-size:35px}
+.sale-image{width:100%;height:200px}
+.features{grid-template-columns:repeat(2,1fr);gap:22px}
+.steps-grid{grid-template-columns:1fr;gap:22px}
+.newsletter{padding:40px 6%;flex-direction:column;align-items:flex-start}
+.newsletter form{width:100%}
+.footer{grid-template-columns:repeat(2,1fr);padding:40px 7% 20px;gap:25px 18px}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:370px){
+.hero h1{font-size:36px}
+.product-grid,.category-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-
-<div class="top-bar">
-    Free shipping on orders over $100 · Order in minutes via WhatsApp
-</div>
+<div class="topbar">Free shipping on orders over $100 · Order in minutes via WhatsApp</div>
 
 <header class="navbar">
-
-    <a href="#" class="logo">
-        <span class="logo-icon">T</span>
-        Techora
-    </a>
-
-    <nav class="nav-links">
-        <a href="#" class="active">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#watches">Watches</a>
-        <a href="#audio">Audio</a>
-        <a href="#footer">Checkout</a>
-    </nav>
-
-    <div class="nav-icons">
-        <a href="#shop"><span class="material-icons">search</span></a>
-        <a href="#shop"><span class="material-icons">shopping_bag</span></a>
-    </div>
-
+<a href="#" class="logo">Tech<span>ora.</span></a>
+<nav id="mainNav">
+<a href="#">Home</a>
+<a href="#shop">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#features">Why Techora</a>
+<a href="#footer">Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="icon-btn" onclick="document.getElementById('searchInput').focus()"><span class="material-icons">search</span></button>
+<button class="icon-btn" onclick="openCart()"><span class="material-icons">shopping_bag</span><span id="cartCount">0</span></button>
+<button class="icon-btn menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')"><span class="material-icons">menu</span></button>
+</div>
 </header>
 
-
-<main>
-
-<!-- HERO -->
-
 <section class="hero">
-
-    <div class="hero-content">
-
-        <span class="eyebrow">SMART TECH STORE</span>
-
-        <h1>
-            Tech you'll <span>love,</span><br>
-            delivered fast.
-        </h1>
-
-        <p>
-            Smart watches, headphones, phones and everyday
-            gadgets. Pick your favorites and finish your
-            order in one WhatsApp message.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#shop" class="btn btn-dark">Shop now</a>
-            <a href="#watches" class="btn btn-light">Explore watches</a>
-        </div>
-
-        <div class="hero-stats">
-            <div>
-                <strong>20+</strong>
-                <span>Products</span>
-            </div>
-
-            <div>
-                <strong>4.8★</strong>
-                <span>Average rating</span>
-            </div>
-
-            <div>
-                <strong>24h</strong>
-                <span>Fast shipping</span>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="hero-visual">
-
-        <div class="hero-circle"></div>
-
-        <div class="discount-card">
-            <span>Limited offer</span>
-            <strong>35% OFF</strong>
-        </div>
-
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900" alt="Pulse Smartwatch">
-        </div>
-
-        <div class="review-card">
-            <strong>★★★★★</strong>
-            <span>Loved by 5,000+ customers</span>
-        </div>
-
-    </div>
-
+<div class="hero-content">
+<div class="eyebrow">THE FUTURE IS HERE</div>
+<h1>Tech you'll love,<br><span>delivered fast.</span></h1>
+<p class="description">Discover the latest technology, premium accessories and smart devices. Everything you need, all in one place.</p>
+<div class="hero-buttons">
+<a href="#shop" class="btn btn-dark">Shop Collection <span class="material-icons">arrow_forward</span></a>
+<a href="#categories" class="btn btn-light">Explore Categories</a>
+</div>
+<div class="stats">
+<div class="stat"><h2>10K+</h2><p>Happy Customers</p></div>
+<div class="stat"><h2>500+</h2><p>Products</p></div>
+<div class="stat"><h2>4.9/5</h2><p>Customer Rating</p></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="watch-background"></div>
+<div class="watch-card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Smart Watch"></div>
+<div class="offer-card"><p>Special Offer</p><h2>35% OFF</h2></div>
+<div class="rating-card"><div class="stars">★★★★★</div><p>Trusted by 10K+ customers</p></div>
+</div>
 </section>
 
-
-<!-- BEST DEALS -->
-
-<section class="best-section">
-
-    <div class="deal-card deal-watch">
-
-        <div class="deal-content">
-            <span class="eyebrow">BEST DEAL</span>
-            <h2>Edge-to-edge<br>screens</h2>
-            <p>Full-screen smart watches with all-day battery.</p>
-            <a href="#watches" class="btn btn-dark">Shop watches</a>
-        </div>
-
-        <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=600" alt="Smartwatch">
-
-    </div>
-
-    <div class="deal-card deal-audio">
-
-        <div class="deal-content">
-            <span class="eyebrow">NEW ARRIVAL</span>
-            <h2>Sound that moves<br>you</h2>
-            <p>Wireless earbuds and headphones with deep bass.</p>
-            <a href="#audio" class="btn btn-light">Shop audio</a>
-        </div>
-
-        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600" alt="Wireless earbuds">
-
-    </div>
-
+<section class="section">
+<div class="section-heading"><span class="tag">LIMITED TIME</span><h2>Deals you don't want to miss.</h2><p>Upgrade your everyday tech for less.</p></div>
+<div class="deals">
+<div class="deal-card">
+<div><span class="tag">SMART WATCHES</span><h2>Stay connected.<br>Stay ahead.</h2><p>Discover smart watches built for your lifestyle.</p><a href="#shop">Shop Watches →</a></div>
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600" alt="Smart Watch">
+</div>
+<div class="deal-card audio-deal">
+<div><span class="tag">PREMIUM AUDIO</span><h2>Sound that<br>moves you.</h2><p>Experience your music like never before.</p><a href="#shop">Shop Audio →</a></div>
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Headphones">
+</div>
+</div>
 </section>
 
-
-<!-- CATEGORIES -->
-
-<section class="categories-section" id="shop">
-
-    <div class="section-heading">
-        <div>
-            <h2>Shop by category</h2>
-            <p>Find the perfect tech for your lifestyle.</p>
-        </div>
-    </div>
-
-    <div class="categories-grid">
-
-        <a href="#watches" class="category-card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watches">
-            <div>
-                <h3>Watches</h3>
-                <span>Explore collection <span class="material-icons">arrow_forward</span></span>
-            </div>
-        </a>
-
-        <a href="#audio" class="category-card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Audio">
-            <div>
-                <h3>Audio</h3>
-                <span>Explore collection <span class="material-icons">arrow_forward</span></span>
-            </div>
-        </a>
-
-        <a href="#phones" class="category-card">
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Phones">
-            <div>
-                <h3>Phones</h3>
-                <span>Explore collection <span class="material-icons">arrow_forward</span></span>
-            </div>
-        </a>
-
-        <a href="#accessories" class="category-card">
-            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" alt="Accessories">
-            <div>
-                <h3>Accessories</h3>
-                <span>Explore collection <span class="material-icons">arrow_forward</span></span>
-            </div>
-        </a>
-
-    </div>
-
+<section class="section" id="categories">
+<div class="section-heading"><span class="tag">BROWSE BY CATEGORY</span><h2>Find your perfect tech.</h2><p>Explore our handpicked collections.</p></div>
+<div class="category-grid">
+<div class="category-card" onclick="selectCategory('Watches')"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><div><h3>Watches</h3><span>Smart & stylish</span></div></div>
+<div class="category-card" onclick="selectCategory('Audio')"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><div><h3>Audio</h3><span>Premium sound</span></div></div>
+<div class="category-card" onclick="selectCategory('Phones')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"><div><h3>Phones</h3><span>Power in your pocket</span></div></div>
+<div class="category-card" onclick="selectCategory('Accessories')"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"><div><h3>Accessories</h3><span>Complete your setup</span></div></div>
+</div>
 </section>
 
+<section class="section" id="shop">
+<div class="section-heading"><span class="tag">OUR COLLECTION</span><h2>Shop all products.</h2><p>Find the perfect tech for your everyday life.</p></div>
 
-<!-- FEATURED COLLECTION -->
+<div class="shop-layout">
+<aside class="shop-sidebar">
+<div class="filter-group">
+<div class="filter-title">Search Products</div>
+<input id="searchInput" class="search-box" type="search" placeholder="Search products..." oninput="renderProducts()">
+</div>
+<div class="filter-group">
+<div class="filter-title">Categories</div>
+<label class="category-option"><input type="radio" name="category" value="All" checked onchange="renderProducts()"> All Products</label>
+<label class="category-option"><input type="radio" name="category" value="Watches" onchange="renderProducts()"> Watches</label>
+<label class="category-option"><input type="radio" name="category" value="Audio" onchange="renderProducts()"> Audio</label>
+<label class="category-option"><input type="radio" name="category" value="Phones" onchange="renderProducts()"> Phones</label>
+<label class="category-option"><input type="radio" name="category" value="Accessories" onchange="renderProducts()"> Accessories</label>
+</div>
+<div class="filter-group">
+<div class="filter-title">Price Range ($)</div>
+<div class="price-inputs">
+<input class="price-input" type="number" id="minPrice" placeholder="Min" min="0" oninput="renderProducts()">
+<input class="price-input" type="number" id="maxPrice" placeholder="Max" min="0" oninput="renderProducts()">
+</div>
+</div>
+<button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+</aside>
 
-<section class="collection-section" id="watches">
-
-    <div class="section-heading collection-heading">
-        <div>
-            <h2>Featured collection</h2>
-            <p>Hand-picked favorites from our customers.</p>
-        </div>
-
-        <a href="#all-products" class="outline-btn">View all products →</a>
-    </div>
-
-    <div class="collection-grid">
-
-        <article class="product-card">
-
-            <div class="product-image">
-                <span class="tag new">New</span>
-                <span class="tag category-tag">Watches</span>
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Pulse Ultra Smartwatch">
-            </div>
-
-            <h3>Pulse Ultra Smartwatch</h3>
-            <div class="product-info">
-                <span>★ 4.9 <small>(1.4k reviews)</small></span>
-                <strong>$199</strong>
-            </div>
-
-            <div class="product-actions">
-                <a href="#shop" class="add-btn">Add to Cart</a>
-                <a href="#shop" class="view-btn">View</a>
-            </div>
-
-        </article>
-
-
-        <article class="product-card" id="audio">
-
-            <div class="product-image">
-                <span class="tag hot">Hot</span>
-                <span class="tag category-tag">Audio</span>
-                <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600" alt="Silence ANC Max">
-            </div>
-
-            <h3>Silence ANC Max</h3>
-            <div class="product-info">
-                <span>★ 4.9 <small>(2.3k reviews)</small></span>
-                <strong>$249</strong>
-            </div>
-
-            <div class="product-actions">
-                <a href="#shop" class="add-btn">Add to Cart</a>
-                <a href="#shop" class="view-btn">View</a>
-            </div>
-
-        </article>
-
-
-        <article class="product-card">
-
-            <div class="product-image">
-                <span class="tag hot">Hot</span>
-                <span class="tag category-tag">Audio</span>
-                <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600" alt="Buds Air Pro">
-            </div>
-
-            <h3>Buds Air Pro</h3>
-            <div class="product-info">
-                <span>★ 4.8 <small>(2.0k reviews)</small></span>
-                <strong>$129</strong>
-            </div>
-
-            <div class="product-actions">
-                <a href="#shop" class="add-btn">Add to Cart</a>
-                <a href="#shop" class="view-btn">View</a>
-            </div>
-
-        </article>
-
-
-        <article class="product-card">
-
-            <div class="product-image">
-                <span class="tag hot">Hot</span>
-                <span class="tag category-tag">Audio</span>
-                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600" alt="Boom Portable Speaker">
-            </div>
-
-            <h3>Boom Portable Speaker</h3>
-            <div class="product-info">
-                <span>★ 4.7 <small>(1.5k reviews)</small></span>
-                <strong>$79</strong>
-            </div>
-
-            <div class="product-actions">
-                <a href="#shop" class="add-btn">Add to Cart</a>
-                <a href="#shop" class="view-btn">View</a>
-            </div>
-
-        </article>
-
-    </div>
-
+<div class="shop-products">
+<div class="results-row"><p id="resultsCount">Showing products</p><p>Premium quality · Great prices</p></div>
+<div class="product-grid" id="allProducts"></div>
+</div>
+</div>
 </section>
 
-
-<!-- SEASON SALE -->
-
-<section class="season-sale">
-
-    <div class="sale-content">
-
-        <span class="eyebrow">SEASON SALE</span>
-
-        <h2>
-            Upgrade your<br>
-            everyday carry
-        </h2>
-
-        <p>
-            Save up to 35% on selected gadgets this month.
-            Limited stock, so don't wait too long.
-        </p>
-
-        <a href="#all-products" class="btn sale-btn">Grab the deals</a>
-
-    </div>
-
+<section class="sale-banner">
+<div><span class="tag">DON'T MISS OUT</span><h2>Big tech.<br>Small prices.</h2><p>Find your next favorite device with exclusive deals and special offers.</p><a href="#shop" class="btn btn-dark">Explore Deals →</a></div>
+<div class="sale-image"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700" alt="Technology"></div>
 </section>
 
-
-<!-- ALL PRODUCTS -->
-
-<section class="all-products" id="all-products">
-
-    <div class="section-heading">
-        <div>
-            <h2>Explore our products</h2>
-            <p>Technology made for everyday life.</p>
-        </div>
-    </div>
-
-    <div class="all-products-grid">
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500" alt="Sport Watch">
-            <h3>Pulse Sport Edition</h3>
-            <strong>$129</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500" alt="Minimal Watch">
-            <h3>Aura Minimal Watch</h3>
-            <strong>$119</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500" alt="Headphones">
-            <h3>Aero Max Wireless</h3>
-            <strong>$279</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500" alt="Earbuds">
-            <h3>Nordic On-Ear</h3>
-            <strong>$59</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Phone">
-            <h3>Nova X Smartphone</h3>
-            <strong>$699</strong>
-        </article>
-
-        <article class="mini-product" id="phones">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" alt="Phone">
-            <h3>Nova Lite</h3>
-            <strong>$399</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" alt="Camera">
-            <h3>Snap Instant Camera</h3>
-            <strong>$99</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500" alt="Camera">
-            <h3>Vision Mirrorless</h3>
-            <strong>$549</strong>
-        </article>
-
-        <article class="mini-product" id="accessories">
-            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500" alt="Mouse">
-            <h3>Glide Wireless Mouse</h3>
-            <strong>$25</strong>
-        </article>
-
-        <article class="mini-product">
-            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Keyboard">
-            <h3>Slim Wireless Keyboard</h3>
-            <strong>$49</strong>
-        </article>
-
-    </div>
-
+<section class="section" id="features">
+<div class="section-heading"><span class="tag">THE TECHORA PROMISE</span><h2>Shopping made better.</h2></div>
+<div class="features">
+<div class="feature"><span class="material-icons">local_shipping</span><h3>Fast Delivery</h3><p>Get your favorite tech delivered to your doorstep.</p></div>
+<div class="feature"><span class="material-icons">verified_user</span><h3>Quality Guaranteed</h3><p>Carefully selected products you can trust.</p></div>
+<div class="feature"><span class="material-icons">support_agent</span><h3>Friendly Support</h3><p>We're here to help whenever you need us.</p></div>
+<div class="feature"><span class="material-icons">payments</span><h3>Easy Ordering</h3><p>Simple and convenient WhatsApp checkout.</p></div>
+</div>
 </section>
 
-
-<!-- FEATURES -->
-
-<section class="features-section">
-
-    <div class="feature-card">
-        <div class="feature-icon">
-            <span class="material-icons">local_shipping</span>
-        </div>
-        <h3>Fast delivery</h3>
-        <p>Orders ship within 24 hours, free over $100.</p>
-    </div>
-
-    <div class="feature-card featured">
-        <div class="feature-icon">
-            <span class="material-icons">shield</span>
-        </div>
-        <h3>1-year warranty</h3>
-        <p>Every product is covered, no questions asked.</p>
-    </div>
-
-    <div class="feature-card">
-        <div class="feature-icon">
-            <span class="material-icons">autorenew</span>
-        </div>
-        <h3>Easy returns</h3>
-        <p>Changed your mind? Return within 14 days.</p>
-    </div>
-
-    <div class="feature-card">
-        <div class="feature-icon">
-            <span class="material-icons">chat_bubble_outline</span>
-        </div>
-        <h3>WhatsApp support</h3>
-        <p>Chat with a real person, any time you need.</p>
-    </div>
-
+<section class="section">
+<div class="section-heading"><span class="tag">HOW IT WORKS</span><h2>Three easy steps.</h2></div>
+<div class="steps-grid">
+<div><span>01 / EXPLORE</span><h3>Find your product</h3><p>Browse our collections and discover the tech you love.</p></div>
+<div><span>02 / ADD TO CART</span><h3>Build your order</h3><p>Add your favorite products to your shopping bag.</p></div>
+<div><span>03 / CHECKOUT</span><h3>Order on WhatsApp</h3><p>Send your order details directly to our team.</p></div>
+</div>
 </section>
-
-
-<!-- ORDERING STEPS -->
-
-<section class="steps-section">
-
-    <div class="center-heading">
-        <h2>How ordering works</h2>
-        <p>Three simple steps, no account needed.</p>
-    </div>
-
-    <div class="steps-grid">
-
-        <div class="step-card">
-            <strong>01</strong>
-            <h3>Pick your products</h3>
-            <p>Browse, search and filter by category or price.</p>
-        </div>
-
-        <div class="step-card">
-            <strong>02</strong>
-            <h3>Add to cart</h3>
-            <p>Your cart is saved in your browser, so it's still there when you come back.</p>
-        </div>
-
-        <div class="step-card">
-            <strong>03</strong>
-            <h3>Checkout on WhatsApp</h3>
-            <p>Fill in your details and we send the full order to our WhatsApp.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- NEWSLETTER -->
 
 <section class="newsletter">
-
-    <div class="newsletter-content">
-        <h2>Ready to get our new stuff?</h2>
-        <p>Join the list and be the first to hear about launches and deals.</p>
-    </div>
-
-    <form class="newsletter-form">
-        <input type="email" placeholder="Your email" required>
-        <button type="submit">Send</button>
-    </form>
-
+<div><span class="tag">STAY IN THE LOOP</span><h2>Get the latest tech updates.</h2><p>Subscribe for news, launches and special offers.</p></div>
+<form onsubmit="subscribe(event)"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe →</button></form>
 </section>
 
-</main>
-
-
-<!-- FOOTER -->
-
 <footer class="footer" id="footer">
-
-    <div class="footer-brand">
-        <a href="#" class="logo">
-            <span class="logo-icon">T</span>
-            Techora
-        </a>
-
-        <p>
-            Smart gadgets for everyday life. A demo store
-            built with plain HTML, CSS and a little JavaScript.
-        </p>
-    </div>
-
-    <div class="footer-column">
-        <h3>Shop</h3>
-        <a href="#watches">Watches</a>
-        <a href="#audio">Audio</a>
-        <a href="#phones">Phones</a>
-        <a href="#accessories">Accessories</a>
-    </div>
-
-    <div class="footer-column">
-        <h3>Pages</h3>
-        <a href="#">Home</a>
-        <a href="#all-products">All products</a>
-        <a href="#footer">Checkout</a>
-    </div>
-
-    <div class="footer-column">
-        <h3>Support</h3>
-        <a href="#">Shipping</a>
-        <a href="#">Returns</a>
-        <a href="#">FAQ</a>
-    </div>
-
-    <div class="copyright">
-        <span>© 2026 Techora. Student project, not a real store.</span>
-        <span>Photos from Unsplash</span>
-    </div>
-
+<div class="footer-brand"><a href="#" class="logo">Tech<span>ora.</span></a><p>Your destination for smart technology, premium gadgets and accessories. Discover the future with Techora.</p></div>
+<div><h3>Explore</h3><a href="#shop">Shop All</a><a href="#categories">Categories</a><a href="#features">Why Techora</a></div>
+<div><h3>Categories</h3><a href="#shop" onclick="selectCategory('Watches')">Watches</a><a href="#shop" onclick="selectCategory('Audio')">Audio</a><a href="#shop" onclick="selectCategory('Phones')">Phones</a></div>
+<div><h3>Help</h3><a href="#footer">Contact Us</a><a href="#footer">Shipping</a><a href="#footer">Support</a></div>
+<div class="copyright">© 2026 Techora. All rights reserved.</div>
 </footer>
 
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+<div class="cart-header"><h2>Your Shopping Bag</h2><button onclick="closeCart()">×</button></div>
+<div id="cartItems"></div>
+<div class="cart-bottom">
+<div class="cart-total"><strong>Subtotal</strong><strong id="cartTotal">$0.00</strong></div>
+<button class="btn btn-dark" onclick="openCheckout()">Proceed to Checkout →</button>
+</div>
+</aside>
+
+<div class="checkout-modal" id="checkoutModal">
+<button class="close-checkout" onclick="closeCheckout()">×</button>
+<h2>Complete Your Order</h2>
+<p>Enter your details and continue on WhatsApp.</p>
+<form onsubmit="sendOrder(event)">
+<input id="customerName" placeholder="Your full name" required>
+<input id="customerPhone" type="tel" placeholder="Phone number" required>
+<textarea id="customerAddress" placeholder="Your address" required></textarea>
+<button class="btn btn-dark" type="submit">Send Order on WhatsApp →</button>
+</form>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "201000000000";
+
+const products = [
+{id:1,name:"Classic Smart Watch",category:"Watches",price:89,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",label:"BEST SELLER"},
+{id:2,name:"Premium Sport Watch",category:"Watches",price:119,image:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500",label:"NEW"},
+{id:3,name:"Minimal Digital Watch",category:"Watches",price:69,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500",label:"POPULAR"},
+{id:4,name:"Luxury Smart Watch",category:"Watches",price:149,image:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500",label:"HOT"},
+{id:5,name:"Wireless Headphones",category:"Audio",price:99,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",label:"BEST SELLER"},
+{id:6,name:"Noise Cancelling Headphones",category:"Audio",price:159,image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500",label:"PREMIUM"},
+{id:7,name:"Wireless Earbuds",category:"Audio",price:59,image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500",label:"NEW"},
+{id:8,name:"Studio Sound Headset",category:"Audio",price:129,image:"https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500",label:"POPULAR"},
+{id:9,name:"Smartphone Pro",category:"Phones",price:799,image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",label:"TOP PICK"},
+{id:10,name:"Modern Smartphone",category:"Phones",price:599,image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500",label:"NEW"},
+{id:11,name:"Compact Smartphone",category:"Phones",price:399,image:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500",label:"VALUE"},
+{id:12,name:"Wireless Charger",category:"Accessories",price:29,image:"https://images.unsplash.com/photo-1591290619762-c588f8f3f4a1?w=500",label:"ESSENTIAL"},
+{id:13,name:"Tech Desk Setup",category:"Accessories",price:79,image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500",label:"POPULAR"},
+{id:14,name:"Portable Speaker",category:"Accessories",price:49,image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",label:"NEW"}
+];
+
+let cart = JSON.parse(localStorage.getItem("techoraCart") || "[]");
+
+function renderProducts(){
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+ const category=document.querySelector('input[name="category"]:checked').value;
+ const min=document.getElementById("minPrice").value;
+ const max=document.getElementById("maxPrice").value;
+ const minPrice=min===""?0:Number(min);
+ const maxPrice=max===""?Infinity:Number(max);
+
+ const filtered=products.filter(p=>
+  p.name.toLowerCase().includes(search) &&
+  (category==="All"||p.category===category) &&
+  p.price>=minPrice &&
+  p.price<=maxPrice
+ );
+
+ document.getElementById("resultsCount").textContent=`Showing ${filtered.length} of ${products.length} products`;
+ const container=document.getElementById("allProducts");
+
+ if(!filtered.length){
+  container.innerHTML='<div class="empty-message" style="display:block">No products found. Try different filters.</div>';
+  return;
+ }
+
+ container.innerHTML=filtered.map(p=>`
+ <article class="product-card">
+  <div class="product-image">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   <span class="product-label">${p.label}</span>
+  </div>
+  <p class="product-category">${p.category}</p>
+  <h3>${p.name}</h3>
+  <div class="product-rating">★★★★★ <span>(4.9)</span></div>
+  <div class="product-price">$${p.price.toFixed(2)}</div>
+  <div class="product-actions">
+   <button class="add-cart" onclick="addToCart(${p.id})">Add to Cart +</button>
+   <button class="view-product" onclick="viewProduct(${p.id})">View</button>
+  </div>
+ </article>`).join("");
+}
+
+function selectCategory(category){
+ const radio=document.querySelector(`input[name="category"][value="${category}"]`);
+ if(radio)radio.checked=true;
+ renderProducts();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function resetFilters(){
+ document.getElementById("searchInput").value="";
+ document.getElementById("minPrice").value="";
+ document.getElementById("maxPrice").value="";
+ document.querySelector('input[name="category"][value="All"]').checked=true;
+ renderProducts();
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const existing=cart.find(item=>item.id===id);
+ if(existing)existing.quantity++;
+ else cart.push({...product,quantity:1});
+ saveCart();
+ openCart();
+}
+
+function saveCart(){
+ localStorage.setItem("techoraCart",JSON.stringify(cart));
+ renderCart();
+}
+
+function renderCart(){
+ const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent="$"+total.toFixed(2);
+
+ const container=document.getElementById("cartItems");
+ if(!cart.length){
+  container.innerHTML='<p style="text-align:center;color:#888;padding:40px 5px;font-size:13px">Your shopping bag is empty.</p>';
+  return;
+ }
+
+ container.innerHTML=cart.map(item=>`
+ <div class="cart-item">
+  <img src="${item.image}" alt="${item.name}">
+  <div class="cart-item-info">
+   <h4>${item.name}</h4>
+   <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
+   <div style="display:flex;gap:10px;margin-top:8px">
+    <button onclick="changeQuantity(${item.id},-1)">−</button>
+    <span>${item.quantity}</span>
+    <button onclick="changeQuantity(${item.id},1)">+</button>
+   </div>
+  </div>
+  <button class="remove-item" onclick="removeItem(${item.id})">Remove</button>
+ </div>`).join("");
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.quantity+=change;
+ if(item.quantity<=0)cart=cart.filter(p=>p.id!==id);
+ saveCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ saveCart();
+}
+
+function openCart(){
+ document.getElementById("cartPanel").classList.add("active");
+ document.getElementById("overlay").classList.add("active");
+}
+
+function closeCart(){
+ document.getElementById("cartPanel").classList.remove("active");
+ document.getElementById("overlay").classList.remove("active");
+}
+
+function openCheckout(){
+ if(!cart.length){alert("Your cart is empty!");return;}
+ document.getElementById("checkoutModal").classList.add("active");
+}
+
+function closeCheckout(){
+ document.getElementById("checkoutModal").classList.remove("active");
+}
+
+function sendOrder(event){
+ event.preventDefault();
+ if(!cart.length)return;
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ let message=`Hello Techora! I want to place an order.\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nORDER DETAILS:\n`;
+
+ cart.forEach(item=>{
+  message+=`${item.name} x ${item.quantity} = $${(item.price*item.quantity).toFixed(2)}\n`;
+ });
+ message+=`\nTotal: $${total.toFixed(2)}`;
+
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+
+function viewProduct(id){
+ const p=products.find(item=>item.id===id);
+ if(p)alert(`${p.name}\nCategory: ${p.category}\nPrice: $${p.price}`);
+}
+
+function subscribe(event){
+ event.preventDefault();
+ alert("Thanks for subscribing to Techora!");
+ event.target.reset();
+}
+
+renderProducts();
+renderCart();
+</script>
 </body>
 </html>
+
